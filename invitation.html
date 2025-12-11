@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2024 송년회 초대장</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Gaegu', 'Apple SD Gothic Neo', cursive;
+            background: #2d5a3d;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5e6d3 0%, #efe0cc 50%, #e8d5be 100%);
+            max-width: 550px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .card-inner {
+            display: flex;
+            min-height: 400px;
+        }
+
+        .left-section {
+            flex: 2.5;
+            padding: 30px;
+            position: relative;
+        }
+
+        .right-section {
+            flex: 1;
+            background: linear-gradient(180deg, #2d5a3d 0%, #1e3d2a 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 30px;
+            left: 25px;
+            width: 100px;
+        }
+
+        .tree-layer {
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .tree-layer-1 {
+            border-bottom: 40px solid #2d5a3d;
+            margin-bottom: -10px;
+        }
+
+        .tree-layer-2 {
+            border-bottom: 50px solid #2d5a3d;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            margin-bottom: -15px;
+        }
+
+        .tree-layer-3 {
+            border-bottom: 60px solid #2d5a3d;
+            border-left: 55px solid transparent;
+            border-right: 55px solid transparent;
+        }
+
+        .tree-trunk {
+            width: 25px;
+            height: 20px;
+            background: #8B4513;
+            margin: 0 auto;
+        }
+
+        .tree-star {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 25px;
+            color: #ffd700;
+        }
+
+        .gifts {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .gift {
+            position: relative;
+        }
+
+        .gift-box {
+            width: 25px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        .gift-1 .gift-box { background: #ff6b6b; }
+        .gift-2 .gift-box { background: #ffd700; width: 20px; height: 18px; }
+
+        .gift-ribbon {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+        }
+
+        .gift-1 .gift-ribbon { background: #ffd700; }
+        .gift-2 .gift-ribbon { background: #ff6b6b; }
+
+        .title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .title-main {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #c41e3a;
+            text-shadow: 2px 2px 0px #ffd700;
+            letter-spacing: 3px;
+        }
+
+        .title-sub {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d5a3d;
+            margin-top: 5px;
+        }
+
+        .title-sub span {
+            display: inline-block;
+        }
+
+        .title-sub .c1 { color: #c41e3a; }
+        .title-sub .c2 { color: #2d5a3d; }
+        .title-sub .c3 { color: #ffd700; }
+        .title-sub .c4 { color: #ff6b6b; }
+        .title-sub .c5 { color: #2d5a3d; }
+        .title-sub .c6 { color: #c41e3a; }
+
+        .form-area {
+            margin: 15px 0;
+            padding: 10px 0;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .form-label {
+            color: #5a4a3a;
+            font-weight: 700;
+            min-width: 70px;
+        }
+
+        .form-line {
+            flex: 1;
+            border-bottom: 2px solid #8b7355;
+            margin-left: 10px;
+            padding-bottom: 3px;
+            color: #5a4a3a;
+            font-size: 1rem;
+        }
+
+        .event-info {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        .event-row {
+            display: flex;
+            margin: 6px 0;
+            font-size: 0.95rem;
+            color: #5a4a3a;
+        }
+
+        .event-icon {
+            margin-right: 10px;
+        }
+
+        .hohoho {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #c41e3a;
+            font-style: italic;
+        }
+
+        .santa {
+            position: absolute;
+            bottom: 20px;
+            right: 10px;
+            font-size: 60px;
+        }
+
+        .snowflake {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        /* RSVP Form Styles */
+        .rsvp-section {
+            margin-top: 15px;
+        }
+
+        .rsvp-title {
+            font-size: 1rem;
+            color: #c41e3a;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .rsvp-form {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #5a4a3a;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Gaegu', cursive;
+            background: white;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #c41e3a;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #c41e3a 0%, #a01830 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Gaegu', cursive;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #2d5a3d;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .total-guests {
+            background: linear-gradient(135deg, #2d5a3d 0%, #1e3d2a 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .total-guests-number {
+            font-size: 2rem;
+            color: #ffd700;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .rsvp-form.hide {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            color: #8b7355;
+        }
+
+        @media (max-width: 500px) {
+            .card-inner {
+                flex-direction: column;
+            }
+
+            .right-section {
+                min-height: 80px;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+
+            .left-section {
+                padding: 20px;
+            }
+
+            .title-main {
+                font-size: 1.8rem;
+            }
+
+            .title-sub {
+                font-size: 1.4rem;
+            }
+
+            .tree {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: scale(0.7);
+            }
+
+            .santa {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                font-size: 50px;
+            }
+
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-inner">
+            <div class="left-section">
+                <!-- Christmas Tree -->
+                <div class="tree">
+                    <div class="tree-star">⭐</div>
+                    <div class="tree-layer tree-layer-1"></div>
+                    <div class="tree-layer tree-layer-2"></div>
+                    <div class="tree-layer tree-layer-3"></div>
+                    <div class="tree-trunk"></div>
+                    <div class="gifts">
+                        <div class="gift gift-1">
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-box"></div>
+                        </div>
+                        <div class="gift gift-2">
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div class="title">
+                    <div class="title-main">HAPPY</div>
+                    <div class="title-sub">
+                        <span class="c1">송</span><span class="c2">년</span><span class="c3">회</span>
+                        <span class="c4">초</span><span class="c5">대</span><span class="c6">장</span>
+                    </div>
+                </div>
+
+                <!-- Form style fields -->
+                <div class="form-area">
+                    <div class="form-row">
+                        <span class="form-label">To :</span>
+                        <span class="form-line">소중한 당신에게</span>
+                    </div>
+                    <div class="form-row">
+                        <span class="form-label">From :</span>
+                        <span class="form-line">모두의연구소 김승일 드림</span>
+                    </div>
+                </div>
+
+                <!-- Event Info -->
+                <div class="event-info">
+                    <div class="event-row">
+                        <span class="event-icon">📅</span>
+                        <span>2024년 12월 28일 (토) 오후 6시</span>
+                    </div>
+                    <div class="event-row">
+                        <span class="event-icon">📍</span>
+                        <span>서울시 강남구 테헤란로 123 더 레스토랑</span>
+                    </div>
+                    <div class="event-row">
+                        <span class="event-icon">📞</span>
+                        <span>010-1234-5678</span>
+                    </div>
+                </div>
+
+                <!-- RSVP Form -->
+                <div class="rsvp-section">
+                    <div class="rsvp-title">🎄 참석 응답하기</div>
+                    <form id="rsvpForm" class="rsvp-form">
+                        <div class="input-group">
+                            <label for="name">이름</label>
+                            <input type="text" id="name" name="name" required placeholder="이름을 입력하세요">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="attendance">참석 여부</label>
+                                <select id="attendance" name="attendance" required>
+                                    <option value="">선택</option>
+                                    <option value="참석">참석</option>
+                                    <option value="불참">불참</option>
+                                    <option value="미정">미정</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="guests">인원수</label>
+                                <select id="guests" name="guests">
+                                    <option value="1">1명</option>
+                                    <option value="2">2명</option>
+                                    <option value="3">3명</option>
+                                    <option value="4">4명 이상</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="message">메시지 (선택)</label>
+                            <input type="text" id="message" name="message" placeholder="하고 싶은 말이 있다면...">
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">응답 보내기 🎅</button>
+                    </form>
+                    <div id="successMessage" class="success-message">
+                        🎉 응답이 전송되었습니다!<br>감사합니다!
+                        <div class="total-guests">
+                            현재 참석 예정 인원
+                            <span class="total-guests-number" id="totalGuests">-</span>
+                            명
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hohoho">Ho ho ho!</div>
+            </div>
+
+            <div class="right-section">
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❄</div>
+                <div class="santa">🎅</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            한 해 동안 감사했습니다. 새해 복 많이 받으세요! 🎊
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ 아래 URL을 Google Apps Script 웹 앱 URL로 교체하세요
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGq_Bs-xJ7QttJ4rzO7MXeyz2iXCOwGwmri7YB7n4l4M0NpSqdPhAmnCJj4Rx-rNKn/exec';
+
+        document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const form = document.getElementById('rsvpForm');
+            const successMessage = document.getElementById('successMessage');
+
+            // 버튼 비활성화
+            submitBtn.disabled = true;
+            submitBtn.textContent = '전송 중...';
+
+            // 폼 데이터 수집
+            const formData = {
+                name: document.getElementById('name').value,
+                attendance: document.getElementById('attendance').value,
+                guests: document.getElementById('guests').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString('ko-KR')
+            };
+
+            try {
+                // Google Apps Script로 데이터 전송
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                // 총 참석 인원 조회
+                fetchTotalGuests();
+
+                // 성공 메시지 표시
+                form.classList.add('hide');
+                successMessage.classList.add('show');
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('전송 중 오류가 발생했습니다. 다시 시도해주세요.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '응답 보내기 🎅';
+            }
+        });
+
+        // 총 참석 인원 조회 함수
+        async function fetchTotalGuests() {
+            const totalGuestsEl = document.getElementById('totalGuests');
+
+            // 여러 번 시도 (데이터 저장 시간 고려)
+            for (let i = 0; i < 3; i++) {
+                await new Promise(resolve => setTimeout(resolve, 1000 * (i + 1)));
+
+                try {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'GET',
+                        redirect: 'follow'
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success' && data.totalGuests !== undefined) {
+                        totalGuestsEl.textContent = data.totalGuests;
+                        return;
+                    }
+                } catch (e) {
+                    console.log('시도 ' + (i + 1) + ' 실패:', e);
+                }
+            }
+
+            // 모든 시도 실패 시 기본값
+            totalGuestsEl.textContent = '?';
+        }
+    </script>
+</body>
+</html>

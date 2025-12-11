@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open:*)",
+      "Bash(curl:*)",
+      "Bash(brew install:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
